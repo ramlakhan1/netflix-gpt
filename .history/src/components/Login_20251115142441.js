@@ -1,0 +1,68 @@
+import React, { useState } from 'react'
+
+const Login = () => {
+ const [isLogin, setIsLogin] = useState(true);
+
+
+return (
+<div className="relative w-full h-screen bg-cover bg-center flex items-center justify-center" style={{ backgroundImage: "url('https://assets.nflxext.com/ffe/siteui/vlv3/ae3f6c17-4917-4f8a-b5a0-c82408ef9061/web/en-US-large.jpg')" }}>
+{/* Dark overlay */}
+<div className="absolute inset-0 bg-black bg-opacity-60"></div>
+
+
+{/* Netflix Logo */}
+<img
+src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
+alt="Netflix Logo"
+className="absolute top-6 left-8 w-32 drop-shadow-lg"
+/>
+
+
+{/* Auth Form */}
+<div className="relative z-10 bg-black bg-opacity-70 p-10 rounded-md w-[380px] text-white">
+<h1 className="text-3xl font-bold mb-6">{isLogin ? "Sign In" : "Sign Up"}</h1>
+
+
+<form className="flex flex-col gap-4">
+{!isLogin && (
+<input
+type="text"
+placeholder="Full Name"
+className="p-3 rounded bg-neutral-700 focus:outline-none"
+/>
+)}
+
+
+<input
+type="email"
+placeholder="Email or mobile number"
+className="p-3 rounded bg-neutral-700 focus:outline-none"
+/>
+<input
+type="password"
+placeholder="Password"
+className="p-3 rounded bg-neutral-700 focus:outline-none"
+/>
+
+
+<button className="mt-4 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold">
+{isLogin ? "Sign In" : "Sign Up"}
+</button>
+</form>
+
+
+<div className="text-neutral-400 mt-6">
+{isLogin ? "New to Netflix?" : "Already a user?"}
+<button
+onClick={() => setIsLogin(!isLogin)}
+className="text-white ml-1 hover:underline"
+>
+{isLogin ? "Sign up now" : "Sign in now"}
+</button>
+</div>
+</div>
+</div>
+);
+}
+
+export default Login
