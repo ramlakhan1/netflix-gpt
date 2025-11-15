@@ -1,8 +1,13 @@
 import React from 'react'
+import Header from './Header'
+import { useAuth } from '../authProvider/AuthProvider';
 
 const Browse = () => {
+      const { user } = useAuth();
   return (
-    <div>Browse</div>
+    <React.Fragment>
+        <Header user={user} />
+    </React.Fragment>
   )
 }
 

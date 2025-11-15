@@ -2,6 +2,7 @@ import React from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import Login from './Login'
 import Browse from './Browse'
+import ProtectedRoute from '../authProvider/ProtectedRoute'
 
 const Body = () => {
 
@@ -13,7 +14,7 @@ const Body = () => {
       },
       {
         path: "/browse",
-        element: <Browse />
+        element: <ProtectedRoute><Browse /></ProtectedRoute>
       }
     ]
   )

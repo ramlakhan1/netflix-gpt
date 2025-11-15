@@ -1,9 +1,11 @@
+import { AuthProvider } from "./authProvider/AuthProvider";
 import Body from "./components/Body";
-
 
 function App() {
   return (
-    <Body />
+    <AuthProvider>
+      <Body />
+    </AuthProvider>
   );
 }
 
